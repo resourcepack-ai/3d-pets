@@ -23,7 +23,7 @@ of an addon. Players need nothing installed.
 
 ## Requirements
 
-- **Spigot or Paper on Minecraft 26.3.**
+- **Spigot or Paper on Minecraft 26.3 to 26.4.1.**
 - **[3D Engine](https://github.com/resourcepack-ai/3d-engine) 0.1.1 or newer**,
   set up so that players get its resource pack.
 
