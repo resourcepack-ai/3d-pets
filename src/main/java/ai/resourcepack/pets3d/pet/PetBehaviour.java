@@ -27,7 +27,9 @@ final class PetBehaviour {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         Location ownerAt = pet.owner.getLocation();
         boolean sameWorld = ownerAt.getWorld() == now.getWorld();
-        if (sameWorld && ownerAt.distanceSquared(pet.ownerLast) < 0.04) pet.ownerStill++;
+        // Where they last stood can be in the world they have just left, and the pet already here with them.
+        boolean stayed = sameWorld && ownerAt.getWorld() == pet.ownerLast.getWorld();
+        if (stayed && ownerAt.distanceSquared(pet.ownerLast) < 0.04) pet.ownerStill++;
         else {
             pet.ownerStill = 0;
             pet.ownerLast = ownerAt.clone();
