@@ -1,5 +1,6 @@
 package ai.resourcepack.pets3d;
 
+import ai.resourcepack.pets3d.text.Messages;
 import ai.resourcepack.common.update.UpdateCheck;
 import ai.resourcepack.engine3d.api.Engine3D;
 import ai.resourcepack.pets3d.ball.TennisBall;
@@ -46,6 +47,7 @@ public final class Pets3D extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        Messages.load(this);
         if (updates != null) updates.stop();
         updates = UpdateCheck.spigot(this, SPIGOT_RESOURCE)
                 .name("3D Pets")
@@ -55,7 +57,7 @@ public final class Pets3D extends JavaPlugin {
         ai.resourcepack.common.banner.StartupBanner banner = ai.resourcepack.common.banner.StartupBanner.begin(this)
                 .name("3D Pets")
                 .addonOf("3D Engine")
-                .tagline("A dog that follows you and plays fetch.")
+                .tagline(Messages.console("tagline"))
                 .docs("https://resourcepack.ai/docs/3d-pets")
                 .updates(updates);
         Engine3D engine = Engine3D.get();
@@ -74,7 +76,7 @@ public final class Pets3D extends JavaPlugin {
             pet.setTabCompleter(command);
         }
         updates.start();
-        banner.ok("Commands", "/pet for a dog");
+        banner.ok("Commands", Messages.console("ready"));
         banner.print();
     }
 

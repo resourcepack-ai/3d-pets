@@ -1,0 +1,56 @@
+# Everything 3D Pets says, to translate or reword.
+#
+# Change the text in quotes, then restart the server.
+#
+#   {name}               A value the plugin fills in. Move it, repeat it or
+#                        leave it out, but keep its spelling.
+#   {count:item|items}   Picks a word by the number: "1 item", "2 items". Three
+#                        words are one, few and many, for Russian and the like.
+#   &a  &c  &f           Colors, everywhere but the console section.
+#
+# An empty message ("") is not sent to chat at all. Start a line over by
+# deleting it: whatever is missing here is said in English.
+#
+# When an update adds or rewords messages this file gains them, and every line
+# you changed stays as you wrote it. Comments you add are not carried over; the
+# old file is kept as messages.yml.old.
+
+# ======================================================================
+# WHAT PLAYERS SEE
+# ======================================================================
+players:
+
+  # The dog
+  dog-here: "&7Here's your dog. Right-click it to make it sit, /pet ball for a ball."
+  dog-home: "&7Your dog went home."
+  dog-not-ready: "&7The dog isn't ready yet (3D Engine is still baking it)."
+
+  # The tennis ball
+  ball-name: "&eTennis Ball"
+  ball-given: "&7A tennis ball. Throw it and your dog will fetch it."
+
+  # Commands. {permission} is the one that is missing.
+  no-permission: "&7You need {permission} for that."
+  players-only: "Players only (or /pet <player> from the console)."
+  not-a-distance: "&cNot a distance: {value}"
+  debug-on: "3D Pets debug on"
+  debug-off: "3D Pets debug off"
+
+  # A newer version, told to staff
+  update: "&73D Pets &f{latest}&7 is out (you have {running})."
+  update-link: "&e&nUpdate"
+
+# ======================================================================
+# THE CONSOLE
+# Plain text: colors are not read here.
+# ======================================================================
+console:
+
+  tagline: "A dog that follows you and plays fetch."
+  ready: "/pet for a dog"
+  models-not-installed: "Couldn't install the models: {error}"
+
+  # This file
+  messages:
+    not-read: "Could not read or write messages.yml, so the wording stays as it was: {error}"
+    not-yaml: "messages.yml is not valid YAML, so the wording stays as it was. {error}"

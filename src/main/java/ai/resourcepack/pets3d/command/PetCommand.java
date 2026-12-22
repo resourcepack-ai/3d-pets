@@ -1,10 +1,10 @@
 package ai.resourcepack.pets3d.command;
 
+import ai.resourcepack.pets3d.text.Messages;
 import ai.resourcepack.engine3d.api.Engine3D;
 import ai.resourcepack.pets3d.Models;
 import ai.resourcepack.pets3d.ball.TennisBall;
 import ai.resourcepack.pets3d.pet.Pets;
-import org.bukkit.ChatColor;
 import org.bukkit.Server;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -50,13 +50,13 @@ public final class PetCommand implements CommandExecutor, TabCompleter {
             args = Arrays.copyOfRange(args, 1, args.length);
         }
         if (!(sender instanceof Player player)) {
-            sender.sendMessage("Players only (or /pet <player> from the console).");
+            Messages.tell(sender, "players-only");
             return true;
         }
         String sub = args.length > 0 ? args[0].toLowerCase() : "";
         // The testing tools, a node each: debug logs every tick of every fetch, so not for everyone.
         if (TOOLS.contains(sub) && !actor.hasPermission("3dpets." + sub)) {
-            actor.sendMessage(ChatColor.GRAY + "You need 3dpets." + sub + " for that.");
+            Messages.tell(actor, "no-permission", "permission", "3dpets." + sub);
             return true;
         }
         switch (sub) {
@@ -64,7 +64,7 @@ public final class PetCommand implements CommandExecutor, TabCompleter {
             case "ball" -> {
                 if (!engine.ready()) return notReady(player);
                 player.getInventory().addItem(balls.item());
-                player.sendMessage(ChatColor.GRAY + "A tennis ball. Throw it and your dog will fetch it.");
+                Messages.tell(player, "ball-given");
             }
             case "throw" -> {
                 // For testing from the console: a ball lands this many blocks
@@ -74,7 +74,7 @@ public final class PetCommand implements CommandExecutor, TabCompleter {
                     try {
                         far = Double.parseDouble(args[1]);
                     } catch (NumberFormatException e) {
-                        actor.sendMessage(ChatColor.RED + "Not a distance: " + args[1]);
+                        Messages.tell(actor, "not-a-distance", "value", args[1]);
                         return true;
                     }
                 }
@@ -82,15 +82,15 @@ public final class PetCommand implements CommandExecutor, TabCompleter {
             }
             case "debug" -> {
                 boolean debug = pets.toggleDebug();
-                player.sendMessage("3D Pets debug " + (debug ? "on" : "off"));
+                Messages.tell(player, debug ? "debug-on" : "debug-off");
             }
             default -> {
                 if (pets.sendHome(player)) {
-                    player.sendMessage(ChatColor.GRAY + "Your dog went home.");
+                    Messages.tell(player, "dog-home");
                 } else {
                     if (!engine.ready() || engine.model(Models.DOG).isEmpty()) return notReady(player);
                     pets.summon(player);
-                    player.sendMessage(ChatColor.GRAY + "Here's your dog. Right-click it to make it sit, /pet ball for a ball.");
+                    Messages.tell(player, "dog-here");
                 }
             }
         }
@@ -110,7 +110,7 @@ public final class PetCommand implements CommandExecutor, TabCompleter {
     }
 
     private static boolean notReady(Player p) {
-        p.sendMessage(ChatColor.GRAY + "The dog isn't ready yet (3D Engine is still baking it).");
+        Messages.tell(p, "dog-not-ready");
         return true;
     }
 }

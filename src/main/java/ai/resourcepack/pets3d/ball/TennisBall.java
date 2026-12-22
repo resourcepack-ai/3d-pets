@@ -1,8 +1,8 @@
 package ai.resourcepack.pets3d.ball;
 
+import ai.resourcepack.pets3d.text.Messages;
 import ai.resourcepack.engine3d.api.Engine3D;
 import ai.resourcepack.pets3d.Models;
-import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -34,7 +34,7 @@ public final class TennisBall {
         ItemStack item = new ItemStack(Material.SNOWBALL);
         item.setItemMeta(server.getItemFactory().asMetaFor(model.getItemMeta(), Material.SNOWBALL));
         ItemMeta meta = item.getItemMeta();
-        meta.setItemName(ChatColor.YELLOW + "Tennis Ball");
+        meta.setItemName(Messages.get("players.ball-name"));
         meta.getPersistentDataContainer().set(IS_BALL, PersistentDataType.BYTE, (byte) 1);
         item.setItemMeta(meta);
         return item;

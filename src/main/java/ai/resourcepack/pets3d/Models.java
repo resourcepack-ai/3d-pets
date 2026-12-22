@@ -1,5 +1,6 @@
 package ai.resourcepack.pets3d;
 
+import ai.resourcepack.pets3d.text.Messages;
 import ai.resourcepack.engine3d.api.Engine3D;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -44,7 +45,7 @@ public final class Models {
                 if (in != null) Files.write(dir.resolve("CREDITS.txt"), in.readAllBytes());
             }
         } catch (IOException e) {
-            plugin.getLogger().severe("Couldn't install the models: " + e.getMessage());
+            plugin.getLogger().severe(Messages.console("models-not-installed", "error", e.getMessage()));
         }
     }
 }

@@ -62,6 +62,10 @@ Every player can have one dog. It goes home when its owner leaves.
 as the server starts whether a newer 3D Pets is out, and if so tells the console and
 anybody with `3dpets.update`. Set it to `false` to turn that off.
 
+`messages.yml` beside it holds everything the plugin says, to translate or
+reword. It is read when the server starts; an update adds its new lines and
+leaves yours alone.
+
 ## Building
 
 ```
