@@ -1,18 +1,17 @@
 package ai.resourcepack.pets3d.text;
 
 import ai.resourcepack.common.text.MessagesFile;
-import org.bukkit.ChatColor;
+import ai.resourcepack.common.text.MiniText;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
 
-import java.util.function.UnaryOperator;
 
 /**
  * Every word the plugin says, out of {@code messages.yml} and nowhere in the
  * code; a line the server's copy does not have is the English one from the jar.
  * {@code players} is chat and the ball, {@code console} the log.
  *
- * <p>Colors are {@code &} codes. A value goes in after they are read, so
+ * <p>Colors are {@code &} codes or MiniMessage. A value goes in after they are read, so
  * nothing in one is taken for a color.
  */
 public final class Messages {
@@ -22,8 +21,7 @@ public final class Messages {
 
     /** Reads the server's messages.yml. */
     public static void load(Plugin plugin) {
-        ai.resourcepack.common.text.Messages.format(
-                text -> ChatColor.translateAlternateColorCodes('&', text), UnaryOperator.identity());
+        MiniText.messages();
         MessagesFile.load(plugin.getDataFolder().toPath(), plugin.getLogger()::warning);
     }
 
@@ -35,7 +33,7 @@ public final class Messages {
     /** Sends one of {@code players}, unless the server has emptied it. */
     public static void tell(CommandSender to, String key, Object... values) {
         String text = get("players." + key, values);
-        if (!text.isEmpty()) to.sendMessage(text);
+        MiniText.send(to, text);
     }
 
     /** A line for the console. */

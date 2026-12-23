@@ -1,5 +1,6 @@
 package ai.resourcepack.pets3d;
 
+import ai.resourcepack.common.text.MiniText;
 import ai.resourcepack.pets3d.text.Messages;
 import ai.resourcepack.common.update.UpdateCheck;
 import net.md_5.bungee.api.chat.BaseComponent;
@@ -16,9 +17,9 @@ final class UpdateNotice {
 
     /** The join nudge: the sentence, then the link as one clickable piece. */
     static void tell(Player player, UpdateCheck.Update update) {
-        BaseComponent words = TextComponent.fromLegacy(Messages.get("players.update",
-                "latest", update.latest(), "running", update.running()) + " ");
-        BaseComponent link = TextComponent.fromLegacy(Messages.get("players.update-link"));
+        BaseComponent words = TextComponent.fromLegacy(MiniText.legacy(Messages.get("players.update",
+                "latest", update.latest(), "running", update.running())) + " ");
+        BaseComponent link = TextComponent.fromLegacy(MiniText.legacy(Messages.get("players.update-link")));
         link.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, update.url()));
         link.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
                 new net.md_5.bungee.api.chat.hover.content.Text(update.url())));

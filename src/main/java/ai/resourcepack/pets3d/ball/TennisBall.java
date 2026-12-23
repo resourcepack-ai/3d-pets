@@ -1,5 +1,6 @@
 package ai.resourcepack.pets3d.ball;
 
+import ai.resourcepack.common.text.MiniText;
 import ai.resourcepack.pets3d.text.Messages;
 import ai.resourcepack.engine3d.api.Engine3D;
 import ai.resourcepack.pets3d.Models;
@@ -34,7 +35,7 @@ public final class TennisBall {
         ItemStack item = new ItemStack(Material.SNOWBALL);
         item.setItemMeta(server.getItemFactory().asMetaFor(model.getItemMeta(), Material.SNOWBALL));
         ItemMeta meta = item.getItemMeta();
-        meta.setItemName(Messages.get("players.ball-name"));
+        meta.setItemName(MiniText.legacy(Messages.get("players.ball-name")));
         meta.getPersistentDataContainer().set(IS_BALL, PersistentDataType.BYTE, (byte) 1);
         item.setItemMeta(meta);
         return item;
