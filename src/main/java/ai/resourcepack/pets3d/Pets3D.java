@@ -48,6 +48,12 @@ public final class Pets3D extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
         Messages.load(this);
+        if (!getServer().getPluginManager().isPluginEnabled("3DEngine")) {
+            // It turns itself off on a server it can't run on, and has said why.
+            getLogger().severe(Messages.console("engine-off"));
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         if (updates != null) updates.stop();
         updates = UpdateCheck.spigot(this, SPIGOT_RESOURCE)
                 .name("3D Pets")

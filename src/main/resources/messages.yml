@@ -49,6 +49,7 @@ players:
 # ======================================================================
 console:
 
+  engine-off: "3D Pets needs 3D Engine, which is off: see what it said above. Turning off."
   tagline: "A dog that follows you and plays fetch."
   ready: "/pet for a dog"
   models-not-installed: "Couldn't install the models: {error}"
