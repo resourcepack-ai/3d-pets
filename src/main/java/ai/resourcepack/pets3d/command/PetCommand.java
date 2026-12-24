@@ -73,6 +73,7 @@ public final class PetCommand implements CommandExecutor, TabCompleter {
                 if (args.length > 1) {
                     try {
                         far = Double.parseDouble(args[1]);
+                        if (!Double.isFinite(far)) throw new NumberFormatException();
                     } catch (NumberFormatException e) {
                         Messages.tell(actor, "not-a-distance", "value", args[1]);
                         return true;
